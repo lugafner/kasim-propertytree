@@ -1,9 +1,10 @@
 # PropertyTree
 
-A lightweight, header-driven C++17 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`); intermediate nodes are empty containers.
+A lightweight C++20 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`); intermediate nodes are empty containers.
 
 ## Features
 
+- Compiled CMake library target (`propertytree`) with public headers in `include/`
 - Path-based access with configurable delimiter (e.g. `"player.health"`)
 - Typed leaf nodes: `int`, `double`, `std::string`, `bool`
 - Automatic creation of intermediate nodes when setting a property
