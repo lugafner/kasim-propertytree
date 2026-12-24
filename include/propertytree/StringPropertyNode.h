@@ -21,7 +21,9 @@ public:
     value_ = value;
   }
 
-  const std::string& getString() const override { return value_; }
+  const std::string& getString() const override { 
+    std:std::shared_lock<std::shared_mutex> lock(mutex_);
+    return value_; }
 
   bool getBool() const override {
     // Return false if string is empty and true for all non empty strings
