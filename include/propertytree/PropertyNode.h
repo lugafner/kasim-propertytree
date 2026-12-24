@@ -79,6 +79,12 @@ public:
   std::vector<PropertyNode*> getChildren() const;
 
   /**
+   * @brief Returns the number of child nodes
+   * @return size_t Number of children
+   */
+   size_t childCount() const;
+
+  /**
    * @brief Returns the key of the node
    * @return std::string_view on the private member key
    */
