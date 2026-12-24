@@ -24,6 +24,12 @@ public:
   ~PropertyTree();
 
   /**
+   * @brief Remove copy constructor and assignement operator
+   */
+  PropertyTree(const PropertyTree&) = delete;
+  PropertyTree& operator=(const PropertyTree&) = delete;
+
+  /**
    * @brief Returns the integer value of the property at the given path.
    * @param path The path to the property, using the configured delimiter.
    * @return int The stored integer value.
