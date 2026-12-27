@@ -74,3 +74,13 @@ TEST_CASE("PropertyNode: Type Conversion") {
 TEST_CASE("PropertyNode: Thread Safety") {
   CHECK(true); // TODO: Add Thread safety test
 }
+
+TEST_CASE("Count children") {
+  EmptyPropertyNode parent = EmptyPropertyNode("parent");
+  parent.addBoolProperty("firstchild", true);
+  parent.addEmptyProperty("seccondchild");
+
+  CHECK(parent.childCount() == 2);
+  CHECK(parent.getChild("firstchild")->childCount() == 0);
+  CHECK(parent.getChild("seccondchild")->childCount() == 0);
+}

@@ -6,6 +6,8 @@
 #pragma once
 #include "PropertyNode.h"
 #include <string>
+#include <string_view>
+#include <vector>
 
 /** @brief  Property Tree class holding all the nodes
             and provides the getter and setter functions on tree level
@@ -22,6 +24,12 @@ public:
    * @brief Destructor. Deletes root property
    */
   ~PropertyTree();
+
+  /**
+   * @brief Remove copy constructor and assignement operator
+   */
+  PropertyTree(const PropertyTree&) = delete;
+  PropertyTree& operator=(const PropertyTree&) = delete;
 
   /**
    * @brief Returns the integer value of the property at the given path.

@@ -1,14 +1,14 @@
 # PropertyTree
 
-A lightweight, header-driven C++17 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`); intermediate nodes are empty containers.
+A lightweight C++20 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`); intermediate nodes are empty containers. The library is optimised for simulations but is not suitable for high-performance games.
 
 ## Features
 
-- Path-based access with configurable delimiter (e.g. `"player.health"`)
+- Path-based access with configurable delimiter (e.g. `"vehicle.speed"`)
 - Typed leaf nodes: `int`, `double`, `std::string`, `bool`
 - Automatic creation of intermediate nodes when setting a property
 - Thread-safe node-level access via `std::shared_mutex`
-- No external dependencies beyond the C++ standard library
+- No external dependencies beyond the C++ standard library, except from testing framework
 
 ## Usage
 
@@ -19,18 +19,18 @@ int main() {
   PropertyTree tree('.');
 
   // Set properties — intermediate nodes are created automatically
-  tree.setInt("player.health", 100);
-  tree.setDouble("physics.gravity", 9.81);
-  tree.setString("player.name", "Alice");
-  tree.setBool("debug.enabled", true);
+  tree.setInt("vehicle.speed", 52);
+  tree.setDouble("environment.weather.rain_intensity", 0.52);
+  tree.setString("route.destination", "Bahnhof");
+  tree.setBool("debug.show_info", true);
 
   // Read values by path
-  int health = tree.getInt("player.health");         // 100
-  double gravity = tree.getDouble("physics.gravity"); // 9.81
+  int health = tree.getInt("vehicle.speed");                              // 52
+  double gravity = tree.getDouble("environment.weather.rain_intensity");  // 0.52
 
   // Setters return a typed node pointer for direct access in hot loops
-  IntPropertyNode* node = tree.setInt("player.score", 0);
-  node->setValue(42);  // direct access, no path lookup
+  IntPropertyNode* node = tree.setInt("vehicle.speed", 0);
+  node->setValue(52);  // direct access, no path lookup
 }
 ```
 
@@ -75,7 +75,7 @@ include(FetchContent)
 FetchContent_Declare(
     propertytree
     GIT_REPOSITORY https://github.com/lugafner/kasim-propertytree.git
-    GIT_TAG        v0.1.0
+    GIT_TAG        v0.0.1
 )
 FetchContent_MakeAvailable(propertytree)
 

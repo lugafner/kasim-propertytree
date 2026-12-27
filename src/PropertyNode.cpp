@@ -10,6 +10,7 @@
 #include "propertytree/IntPropertyNode.h"
 #include "propertytree/PropertyTreeExceptions.h"
 #include "propertytree/StringPropertyNode.h"
+#include <cstddef>
 #include <mutex>
 #include <shared_mutex>
 #include <string>
@@ -37,6 +38,10 @@ std::vector<PropertyNode*> PropertyNode::getChildren() const {
   }
 
   return children;
+}
+
+size_t PropertyNode::childCount() const {
+  return children_.size();
 }
 
 int PropertyNode::getInt() const { throw WrongTypeException(key_, getType()); }

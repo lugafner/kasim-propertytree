@@ -8,6 +8,7 @@
 #include <shared_mutex>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -61,6 +62,7 @@ public:
       return std::string_view("Empty");
     }
     assert(false && "Unhandled NodeType");
+    return std::string_view("Unknown");
   }
 
   /**
@@ -77,6 +79,12 @@ public:
    * all direct children. Returns an empty vector if there are no children.
    */
   std::vector<PropertyNode*> getChildren() const;
+
+  /**
+   * @brief Returns the number of child nodes
+   * @return size_t Number of children
+   */
+   size_t childCount() const;
 
   /**
    * @brief Returns the key of the node
