@@ -72,30 +72,27 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The integer value to store.
-   * @return IntPropertyNode* Pointer to the created or updated integer node.
    * @throws std::invalid_argument If the created node pointer is nullptr.
    */
-  IntPropertyNode* setInt(const std::string& path, const int value);
+  void setInt(const std::string& path, const int value);
 
   /**
    * @brief Creates or updates a double property at the given path, creating
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The double value to store.
-   * @return DoublePropertyNode* Pointer to the created or updated double node.
    * @throws std::invalid_argument If the created node pointer is nullptr.
    */
-  DoublePropertyNode* setDouble(const std::string& path, const double value);
+  void setDouble(const std::string& path, const double value);
 
   /**
    * @brief Creates or updates a string property at the given path, creating
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The string value to store.
-   * @return StringPropertyNode* Pointer to the created or updated string node.
    * @throws std::invalid_argument If the created node pointer is nullptr.
    */
-  StringPropertyNode* setString(const std::string& path,
+  void setString(const std::string& path,
                                 const std::string& value);
 
   /**
@@ -103,10 +100,9 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The boolean value to store.
-   * @return BoolPropertyNode* Pointer to the created or updated boolean node.
    * @throws std::invalid_argument If the created node pointer is nullptr.
    */
-  BoolPropertyNode* setBool(const std::string& path, const bool value);
+  void setBool(const std::string& path, const bool value);
 
 private:
   PropertyNode* rootNode_;

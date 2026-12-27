@@ -39,7 +39,7 @@ bool PropertyTree::getBool(const std::string& path) const {
   return node->getBool();
 }
 
-IntPropertyNode* PropertyTree::setInt(const std::string& path,
+void PropertyTree::setInt(const std::string& path,
                                       const int value) {
   std::vector<std::string_view> path_parts = splitPath(path);
   PropertyNode* parent_node = createNodeTree(path_parts);
@@ -47,16 +47,15 @@ IntPropertyNode* PropertyTree::setInt(const std::string& path,
   std::string_view value_node = path_parts.back();
   PropertyNode* child_node = parent_node->getChild(value_node);
   if (child_node == nullptr) {
-    return parent_node->addIntProperty(value_node, value);
+    parent_node->addIntProperty(value_node, value);
   }
   if (child_node->getType() == PropertyNode::NodeType::Int) {
     static_cast<IntPropertyNode*>(child_node)->setValue(value);
-    return static_cast<IntPropertyNode*>(child_node);
   }
   throw WrongTypeException(path, PropertyNode::NodeType::Int);
 }
 
-BoolPropertyNode* PropertyTree::setBool(const std::string& path,
+void PropertyTree::setBool(const std::string& path,
                                         const bool value) {
   std::vector<std::string_view> path_parts = splitPath(path);
   PropertyNode* parent_node = createNodeTree(path_parts);
@@ -64,16 +63,15 @@ BoolPropertyNode* PropertyTree::setBool(const std::string& path,
   std::string value_node = std::string(path_parts.back());
   PropertyNode* child_node = parent_node->getChild(value_node);
   if (child_node == nullptr) {
-    return parent_node->addBoolProperty(value_node, value);
+    parent_node->addBoolProperty(value_node, value);
   }
   if (child_node->getType() == PropertyNode::NodeType::Bool) {
     static_cast<BoolPropertyNode*>(child_node)->setValue(value);
-    return static_cast<BoolPropertyNode*>(child_node);
   }
   throw WrongTypeException(path, PropertyNode::NodeType::Bool);
 }
 
-DoublePropertyNode* PropertyTree::setDouble(const std::string& path,
+void PropertyTree::setDouble(const std::string& path,
                                             const double value) {
   std::vector<std::string_view> path_parts = splitPath(path);
   PropertyNode* parent_node = createNodeTree(path_parts);
@@ -81,16 +79,15 @@ DoublePropertyNode* PropertyTree::setDouble(const std::string& path,
   std::string value_node = std::string(path_parts.back());
   PropertyNode* child_node = parent_node->getChild(value_node);
   if (child_node == nullptr) {
-    return parent_node->addDoubleProperty(value_node, value);
+    parent_node->addDoubleProperty(value_node, value);
   }
   if (child_node->getType() == PropertyNode::NodeType::Double) {
     static_cast<DoublePropertyNode*>(child_node)->setValue(value);
-    return static_cast<DoublePropertyNode*>(child_node);
   }
   throw WrongTypeException(path, PropertyNode::NodeType::Double);
 }
 
-StringPropertyNode* PropertyTree::setString(const std::string& path,
+void PropertyTree::setString(const std::string& path,
                                             const std::string& value) {
   std::vector<std::string_view> path_parts = splitPath(path);
   PropertyNode* parent_node = createNodeTree(path_parts);
@@ -98,11 +95,10 @@ StringPropertyNode* PropertyTree::setString(const std::string& path,
   std::string value_node = std::string(path_parts.back());
   PropertyNode* child_node = parent_node->getChild(value_node);
   if (child_node == nullptr) {
-    return parent_node->addStringProperty(value_node, value);
+    parent_node->addStringProperty(value_node, value);
   }
   if (child_node->getType() == PropertyNode::NodeType::String) {
     static_cast<StringPropertyNode*>(child_node)->setValue(value);
-    return static_cast<StringPropertyNode*>(child_node);
   }
   throw WrongTypeException(path, PropertyNode::NodeType::String);
 }
