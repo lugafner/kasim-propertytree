@@ -1,6 +1,6 @@
 # PropertyTree
 
-A lightweight C++20 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`); intermediate nodes are empty containers. The library is optimised for simulations but is not suitable for high-performance games.
+A lightweight C++20 property tree library for hierarchical key-value storage. Properties are organized in a tree structure and accessed via dot-separated paths (configurable delimiter). Each leaf node stores a typed value (`int`, `double`, `string`, `bool`). Intermediate nodes are empty containers when created automatically, but they can also store a value. The library is optimised for simulations but is not suitable for high-performance games.
 
 ## Features
 
@@ -36,13 +36,26 @@ int main() {
 
 ## API Overview
 
+### Public (accessible through the PropertyTree class)
+Typically used by the script engine.
+
 | Method | Description |
 |--------|-------------|
 | `PropertyTree(char delimiter)` | Construct a tree with the given path delimiter |
-| `setInt/setDouble/setString/setBool(path, value)` | Create or update a typed property, returns the node pointer |
-| `getInt/getDouble/getString/getBool(path)` | Read a typed value by path, throws if path or type is missing |
-| `PropertyNode::getChild(key)` | Navigate the tree directly from a node pointer |
+| `PropertyTree::setInt/setDouble/setString/setBool(path, value)` | Create or update a typed property |
+| `PropertyTree::getInt/getDouble/getString/getBool(path)` | Read a typed value by path, throws if the path does not exist or the type does not match |
+
+### Internal (accessible through the PropertyNode class)
+The following API methods are only accessible directly over the PropertyNode class. They must only be used by the core and must not be exposed to a script engine.
+
+| Method | Description |
+|--------|-------------|
+| `PropertyNode::getChild(key)` | Return a direct child by key. |
 | `PropertyNode::getChildren()` | Get all direct children of a node |
+| `PropertyNode::addIntProperty/addDoubleProperty/addStringProperty/addBoolProperty/(key, value)` or `PropertyNode::addEmptyProperty(key)` | Create a new property and return a pointer for direct access. |
+| `PropertyNode::deleteChild(key)` | Delete a child node by key |
+| `PropertyNode::deleteAllChildren()` | Delete all children |
+
 
 ## Building
 
