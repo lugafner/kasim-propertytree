@@ -8,6 +8,7 @@
 #include <shared_mutex>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -61,6 +62,7 @@ public:
       return std::string_view("Empty");
     }
     assert(false && "Unhandled NodeType");
+    return std::string_view("Unknown");
   }
 
   /**
