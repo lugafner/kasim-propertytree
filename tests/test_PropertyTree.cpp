@@ -9,18 +9,17 @@ TEST_CASE("PropertyTree: Set Values with Paths") {
   PropertyTree tree('.');
 
   // Simple path
-  auto* intNode = tree.setInt("basis", 800);
-  CHECK(intNode != nullptr);
-  CHECK(intNode->getInt() == 800);
+  tree.setInt("basis", 800);
+  CHECK(tree.getInt("basis") == 800);
+
 
   // Extended path with empty node
-  auto* doubleNode = tree.setDouble("basis.empty.value", 600.5);
-  CHECK(doubleNode != nullptr);
-  CHECK(doubleNode->getDouble() == doctest::Approx(600.5));
+  tree.setDouble("basis.empty.value", 600.5);
+  CHECK(tree.getDouble("basis.empty.value") == doctest::Approx(600.5));
 
   // Overwrite value
-  auto* updatedNode = tree.setInt("basis", 1024);
-  CHECK(updatedNode->getInt() == 1024);
+  tree.setInt("basis", 1024);
+  CHECK(tree.getInt("basis") == 1024);
 }
 
 TEST_CASE("PropertyTree: Get Values with Paths") {
