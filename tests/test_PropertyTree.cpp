@@ -1,7 +1,5 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest/doctest.h"
-#include "propertytree/DoublePropertyNode.h"
-#include "propertytree/IntPropertyNode.h"
 #include "propertytree/PropertyTree.h"
 #include "propertytree/PropertyTreeExceptions.h"
 

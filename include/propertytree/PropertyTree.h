@@ -72,7 +72,7 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The integer value to store.
-   * @throws std::invalid_argument If the created node pointer is nullptr.
+   * @throws WrongTypeException if the property already exists with an other type.
    */
   void setInt(const std::string& path, const int value);
 
@@ -81,7 +81,7 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The double value to store.
-   * @throws std::invalid_argument If the created node pointer is nullptr.
+   * @throws WrongTypeException if the property already exists with an other type.
    */
   void setDouble(const std::string& path, const double value);
 
@@ -90,7 +90,7 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The string value to store.
-   * @throws std::invalid_argument If the created node pointer is nullptr.
+   * @throws WrongTypeException if the property already exists with an other type.
    */
   void setString(const std::string& path,
                                 const std::string& value);
@@ -100,7 +100,7 @@ public:
    * intermediate nodes as needed.
    * @param path The path to the property, using the configured delimiter.
    * @param value The boolean value to store.
-   * @throws std::invalid_argument If the created node pointer is nullptr.
+   * @throws WrongTypeException if the property already exists with an other type.
    */
   void setBool(const std::string& path, const bool value);
 
