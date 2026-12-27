@@ -6,6 +6,8 @@
 #pragma once
 #include "PropertyNode.h"
 #include <string>
+#include <string_view>
+#include <vector>
 
 /** @brief  Property Tree class holding all the nodes
             and provides the getter and setter functions on tree level
