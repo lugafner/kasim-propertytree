@@ -104,6 +104,14 @@ public:
    */
   void setBool(const std::string& path, const bool value);
 
+  /**
+    * @brief Get property type as string if property exists. If property not exists
+    * type "None" will be returned.
+    * @param path The path to the property,unsing the configured delimiter.
+    * @return Node type or "None" as string_view
+   */
+  std::string_view getNodeType(const std::string& path);
+
 private:
   PropertyNode* rootNode_;
   const char path_delimiter_ = '.';

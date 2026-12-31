@@ -50,19 +50,14 @@ public:
    */
   static constexpr std::string_view typeAsString(NodeType type) {
     switch (type) {
-    case NodeType::String:
-      return std::string_view("String");
-    case NodeType::Bool:
-      return std::string_view("Bool");
-    case NodeType::Double:
-      return std::string_view("Double");
-    case NodeType::Int:
-      return std::string_view("Int");
-    case NodeType::Empty:
-      return std::string_view("Empty");
+    case NodeType::String: return "String";
+    case NodeType::Bool: return "Bool";
+    case NodeType::Double: return "Double";
+    case NodeType::Int: return "Int";
+    case NodeType::Empty: return "Empty";
     }
     assert(false && "Unhandled NodeType");
-    return std::string_view("Unknown");
+    return "Unknown";
   }
 
   /**

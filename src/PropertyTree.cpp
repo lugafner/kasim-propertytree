@@ -4,6 +4,7 @@
 #include "propertytree/DoublePropertyNode.h"
 #include "propertytree/EmptyPropertyNode.h"
 #include "propertytree/IntPropertyNode.h"
+#include "propertytree/PropertyNode.h"
 #include "propertytree/PropertyTreeExceptions.h"
 #include "propertytree/StringPropertyNode.h"
 #include <string>
@@ -21,21 +22,33 @@ PropertyTree::~PropertyTree() {
 
 int PropertyTree::getInt(const std::string& path) const {
   const PropertyNode* node = getNodeByPath(path);
+  if (node == nullptr) {
+    throw PropertyNotFoundException(path);
+  }
   return node->getInt();
 }
 
 double PropertyTree::getDouble(const std::string& path) const {
   const PropertyNode* node = getNodeByPath(path);
+  if (node == nullptr) {
+    throw PropertyNotFoundException(path);
+  }
   return node->getDouble();
 }
 
 const std::string& PropertyTree::getString(const std::string& path) const {
   const PropertyNode* node = getNodeByPath(path);
+  if (node == nullptr) {
+    throw PropertyNotFoundException(path);
+  }
   return node->getString();
 }
 
 bool PropertyTree::getBool(const std::string& path) const {
   const PropertyNode* node = getNodeByPath(path);
+  if (node == nullptr) {
+    throw PropertyNotFoundException(path);
+  }
   return node->getBool();
 }
 
@@ -107,6 +120,14 @@ void PropertyTree::setString(const std::string& path,
   throw WrongTypeException(path, PropertyNode::NodeType::String);
 }
 
+std::string_view PropertyTree::getNodeType(const std::string& path) {
+  PropertyNode* node = getNodeByPath(path);
+  if (node == nullptr) {
+    return "None";
+  }
+  return PropertyNode::typeAsString(node->getType());
+}
+
 const PropertyNode* PropertyTree::getNodeByPath(const std::string& path) const {
   return getNodeByPathImpl(path);
 }
@@ -134,14 +155,14 @@ PropertyTree::getNodeByPathImpl(const std::string& path) const {
       // No more delimiter in remaining
       current_node = current_node->getChild(remaining);
       if (current_node == nullptr) {
-        throw PropertyNotFoundException(path);
+        return nullptr;
       }
       break;
     }
     std::string_view current_key = remaining.substr(0, pos);
     current_node = current_node->getChild(current_key);
     if (current_node == nullptr) {
-      throw PropertyNotFoundException(path);
+      return nullptr;
     }
     remaining.remove_prefix(pos + 1);
   }

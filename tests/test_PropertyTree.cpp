@@ -76,3 +76,13 @@ TEST_CASE("PropertyTree: Delimiter") {
   tree2.setBool("a/b/c", false);
   CHECK(tree2.getBool("a/b/c") == false);
 }
+
+TEST_CASE("Get node Type") {
+  PropertyTree tree('.');
+  tree.setString("test.string", "Hello");
+  tree.setDouble("test.double", 2.4);
+
+  CHECK_EQ(tree.getNodeType("test.string"), "String");
+  CHECK_EQ(tree.getNodeType("test.double"), "Double");
+  CHECK_EQ(tree.getNodeType("test.nothing"), "None");
+}
